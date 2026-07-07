@@ -1,0 +1,89 @@
+@model Visit
+
+@{
+    ViewData["Title"] = "زيارة دعم فني";
+}
+
+<div class="card shadow-sm">
+
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">زيارة دعم فني</h5>
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label class="form-label">العميل</label>
+                <select asp-for="CustomerId" class="form-select">
+                    <option value="">اختر العميل</option>
+                    @foreach (var customer in (List<Customer>)ViewBag.Customers)
+                    {
+                        <option value="@customer.Id">@customer.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="CustomerId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">نوع الزيارة</label>
+                <select asp-for="VisitType" class="form-select"
+                        asp-items="Html.GetEnumSelectList<VisitType>()">
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">سبب الزيارة</label>
+                <textarea asp-for="Reason" class="form-control" rows="2"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">ما تم تنفيذه</label>
+                <textarea asp-for="WorkDone" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">نتيجة الزيارة</label>
+                <select asp-for="Result" class="form-select"
+                        asp-items="Html.GetEnumSelectList<VisitResult>()">
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">هل يوجد منتج منافس؟</label>
+                <select asp-for="HasCompetitor" id="hasCompetitor" class="form-select">
+                    <option value="false">لا</option>
+                    <option value="true">نعم</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">توجد فرصة بيع؟</label>
+                <select asp-for="HasSaleOpportunity" id="saleChance" class="form-select">
+                    <option value="false">لا</option>
+                    <option value="true">نعم</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">صور الزيارة</label>
+                <input type="file" name="images" class="form-control" multiple>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">رضا العميل</label>
+                <select asp-for="Satisfaction" class="form-select"
+                        asp-items="Html.GetEnumSelectList<SatisfactionLevel>()">
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+                حفظ الزيارة
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,51 @@
+@model Visit
+
+@{
+    ViewData["Title"] = "تفاصيل الزيارة";
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">تفاصيل الزيارة - @Model.Customer?.Name</h5>
+    </div>
+
+    <div class="card-body">
+
+        <dl class="row">
+            <dt class="col-sm-3">نوع الزيارة</dt>
+            <dd class="col-sm-9">@Model.VisitType.GetDisplayName()</dd>
+
+            <dt class="col-sm-3">سبب الزيارة</dt>
+            <dd class="col-sm-9">@Model.Reason</dd>
+
+            <dt class="col-sm-3">ما تم تنفيذه</dt>
+            <dd class="col-sm-9">@Model.WorkDone</dd>
+
+            <dt class="col-sm-3">نتيجة الزيارة</dt>
+            <dd class="col-sm-9">@Model.Result.GetDisplayName()</dd>
+
+            <dt class="col-sm-3">رضا العميل</dt>
+            <dd class="col-sm-9">@Model.Satisfaction.GetDisplayName()</dd>
+
+            <dt class="col-sm-3">هل يوجد منتج منافس؟</dt>
+            <dd class="col-sm-9">@Model.HasCompetitor</dd>
+
+            <dt class="col-sm-3">توجد فرصة بيع؟</dt>
+            <dd class="col-sm-9">@Model.HasSaleOpportunity</dd>
+        </dl>
+
+        @if (Model.Images.Any())
+        {
+            <h6>صور الزيارة</h6>
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var img in Model.Images)
+                {
+                    <img src="@img.ImagePath" style="width:150px;height:150px;object-fit:cover;border-radius:8px;" />
+                }
+            </div>
+        }
+
+        <a asp-action="Index" class="btn btn-secondary mt-3">رجوع للقائمة</a>
+
+    </div>
+</div>

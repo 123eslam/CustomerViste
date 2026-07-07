@@ -1,0 +1,51 @@
+@model List<Visit>
+
+@{
+    ViewData["Title"] = "الزيارات";
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">كل الزيارات</h5>
+        <a asp-action="Create" class="btn btn-light btn-sm">+ زيارة جديدة</a>
+    </div>
+
+    <div class="card-body">
+
+        @if (!Model.Any())
+        {
+            <p class="text-muted mb-0">لا توجد زيارات مسجلة بعد.</p>
+        }
+        else
+        {
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>العميل</th>
+                        <th>نوع الزيارة</th>
+                        <th>النتيجة</th>
+                        <th>التاريخ</th>
+                        <th>رضا العميل</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var visit in Model)
+                    {
+                        <tr>
+                            <td>@visit.Customer?.Name</td>
+                            <td>@visit.VisitType.GetDisplayName()</td>
+                            <td>@visit.Result.GetDisplayName()</td>
+                            <td>@visit.VisitDate.ToString("yyyy-MM-dd")</td>
+                            <td>@visit.Satisfaction.GetDisplayName()</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@visit.Id" class="btn btn-sm btn-outline-primary">تفاصيل</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+    </div>
+</div>
